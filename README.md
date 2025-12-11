@@ -23,8 +23,8 @@ Proyek automation testing untuk login testing menggunakan Cypress pada website [
 1. Clone repository ini
 
     ```bash
-    git clone <repository-url>
-    cd cypress
+    git clone https://github.com/RehanDias/learningCypress.git
+    cd learningCypress
     ```
 
 2. Install dependencies
