@@ -4,12 +4,14 @@ Proyek automation testing untuk login testing menggunakan Cypress pada website [
 
 ## 📋 Daftar Isi
 
--   [Instalasi](#instalasi)
--   [Struktur Proyek](#struktur-proyek)
--   [Cara Menggunakan](#cara-menggunakan)
--   [Fitur Utama](#fitur-utama)
--   [Test Cases](#test-cases)
--   [Troubleshooting](#troubleshooting)
+-   [Instalasi](#-instalasi)
+-   [Struktur Proyek](#-struktur-proyek)
+-   [Cara Menggunakan](#-cara-menggunakan)
+-   [Fitur Utama](#-fitur-utama)
+-   [Test Cases](#-test-cases)
+-   [Troubleshooting](#-troubleshooting)
+-   [Dependencies](#-dependencies)
+-   [Kontak](#-kontak)
 
 ## 🚀 Instalasi
 
