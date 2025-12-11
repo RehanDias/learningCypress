@@ -1,6 +1,6 @@
-# Cypress Login Testing
+# Cypress Automation Testing
 
-Proyek automation testing untuk login testing menggunakan Cypress pada website [SauceDemo](https://www.saucedemo.com/).
+Proyek automation testing menggunakan Cypress untuk menguji berbagai skenario pada website [SauceDemo](https://www.saucedemo.com/) dan [OrangeHRM](https://opensource-demo.orangehrmlive.com/).
 
 ## 📋 Daftar Isi
 
@@ -11,6 +11,7 @@ Proyek automation testing untuk login testing menggunakan Cypress pada website [
 -   [Test Cases](#-test-cases)
 -   [Troubleshooting](#-troubleshooting)
 -   [Dependencies](#-dependencies)
+-   [NPM Scripts](#-npm-scripts-summary)
 -   [Kontak](#-kontak)
 
 ## 🚀 Instalasi
@@ -120,28 +121,125 @@ npx cypress run --browser edge
 
 ## 🧪 Test Cases
 
-### 1. Login Percobaan (loginNew.cy.js)
+### 1. Login Basic Testing (login.cy.js)
 
-Test ini melakukan percobaan login dengan 3 kombinasi username dan password:
+Test login dasar dengan validasi error handling:
 
-| No  | Username        | Password     | Expected Result              |
-| --- | --------------- | ------------ | ---------------------------- |
-| 1   | locked_out_user | secret_sauce | Login failed (user terkunci) |
-| 2   | locked_out_user | sauce_secret | Login failed (user terkunci) |
-| 3   | standard_user   | secret_sauce | Login berhasil               |
+| TC   | Deskripsi                                | Username      | Password       | Expected Result                                     |
+| ---- | ---------------------------------------- | ------------- | -------------- | --------------------------------------------------- |
+| TC01 | Berhasil login dengan user standard_user | standard_user | secret_sauce   | Redirect ke /inventory.html dengan tampil Products  |
+| TC02 | Gagal login dengan password salah        | standard_user | wrong_password | Error message: "Username and password do not match" |
+| TC03 | Error ketika input kosong                | (kosong)      | (kosong)       | Error message: "Username is required"               |
 
 **Fitur:**
 
--   ✅ Input username dan password
--   ✅ Click login button
--   ✅ Screenshot setiap percobaan
+-   ✅ Validasi login success
+-   ✅ Validasi error handling
+-   ✅ Validasi required fields
+
+---
+
+### 2. Login dari CSV Data (loginNew.cy.js)
+
+Test login menggunakan data dari file CSV dengan dynamic testing:
+
+| No  | Fitur           | Deskripsi                                         |
+| --- | --------------- | ------------------------------------------------- |
+| 1   | CSV Parser      | Membaca file `users.csv` dari fixtures            |
+| 2   | Dynamic Login   | Loop login dengan semua user dari CSV             |
+| 3   | Screenshot      | Capture screenshot untuk setiap percobaan login   |
+| 4   | Data Validation | Validasi struktur CSV (kolom username & password) |
+
+**Data CSV Structure:**
+
+```csv
+username,password
+locked_out_user,secret_sauce
+locked_out_user,sauce_secret
+standard_user,secret_sauce
+```
+
+**Fitur:**
+
+-   ✅ Membaca data dari CSV dinamis
+-   ✅ Validasi file CSV ada dan berisi data
+-   ✅ Screenshot setiap percobaan login
 -   ✅ Wait 1 detik untuk stabilitas
 
-### 2. Test Lainnya
+---
 
--   `login.cy.js` - Login test dasar
--   `saucedemo.cy.js` - Test untuk SauceDemo features
--   `orange.cy.js` - Test lainnya
+### 3. SauceDemo Full Workflow Testing (saucedemo.cy.js)
+
+Test scenario lengkap dari login hingga checkout dengan berbagai teknik:
+
+#### TC01_Login with Hardcode
+
+-   Login dengan credentials hardcode
+-   Add product ke cart
+-   Checkout dengan user information
+-   Validasi order berhasil
+
+**Flow:**
+
+```
+Login → Add to Cart → View Cart → Checkout → Fill Info → Finish Order
+```
+
+#### TC02_Login with POM (Page Object Model)
+
+-   Menggunakan Page Object Model pattern
+-   Reusable functions di `userPage.js`
+-   Login dengan data dari `user.json`
+-   Validasi product visible
+
+**Keuntungan POM:**
+
+-   ✅ Code lebih maintainable
+-   ✅ Mudah di-reuse
+-   ✅ Separation of concerns
+
+#### TC03_Login with Driven Data Test (JSON)
+
+-   Login menggunakan data dari file `user.json`
+-   Test case untuk invalid user (locked_out_user)
+-   Validasi error message muncul
+
+---
+
+### 4. OrangeHRM Form Testing (orange.cy.js)
+
+Test interaction dengan berbagai element pada website OrangeHRM:
+
+| Element              | Tindakan              | Expected Result                   |
+| -------------------- | --------------------- | --------------------------------- |
+| Username Input       | Type "Admin"          | Input berisi "Admin"              |
+| Password Input       | Type "admin123"       | Input berisi "admin123"           |
+| Login Button         | Click                 | Redirect ke /dashboard            |
+| First Name Input     | Clear & type "Achmad" | Nilai berubah menjadi "Achmad"    |
+| Nationality Dropdown | Select "Indonesian"   | Dropdown menampilkan "Indonesian" |
+| Gender Radio Button  | Click "Male"          | Radio button Male terpilih        |
+| Checkbox             | Check value 2         | Checkbox ter-check                |
+| Save Button          | Click                 | Success message muncul            |
+
+**Fitur Testing:**
+
+-   ✅ Text input handling
+-   ✅ Dropdown selection
+-   ✅ Radio button interaction
+-   ✅ Checkbox interaction
+-   ✅ Form submission
+-   ✅ Success validation
+
+---
+
+### Summary Semua Test
+
+| File              | Fokus Testing                     | Teknik                    | Target Website |
+| ----------------- | --------------------------------- | ------------------------- | -------------- |
+| `login.cy.js`     | Login validation & error handling | Hardcode selectors        | SauceDemo      |
+| `loginNew.cy.js`  | Dynamic login data                | CSV file reading          | SauceDemo      |
+| `saucedemo.cy.js` | Complete workflow & POM pattern   | Hardcode, POM, JSON data  | SauceDemo      |
+| `orange.cy.js`    | Form elements interaction         | Dropdown, radio, checkbox | OrangeHRM      |
 
 ## 🛠️ Troubleshooting
 
